@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Welcome | SecureAuth{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">PYTHON + FLASK PROJECT</p>
+  <h1>Secure Authentication<br>and Access Control</h1>
+  <p>Create an account, sign in securely, and access features based on your role.</p>
+  <div class="actions">
+    <a class="button" href="{{ url_for('register') }}">Create account</a>
+    <a class="button secondary" href="{{ url_for('login') }}">Login</a>
+  </div>
+</section>
+<section class="cards">
+  <article><h3>Password hashing</h3><p>Passwords are stored as bcrypt hashes, not plain text.</p></article>
+  <article><h3>Role-based access</h3><p>Admin and standard users have separate protected pages.</p></article>
+  <article><h3>CSRF protection</h3><p>Forms include CSRF tokens to help protect submissions.</p></article>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Login | SecureAuth{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1>Welcome back</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username</label><input name="username" maxlength="30" required autocomplete="username">
+    <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+    <button class="button full" type="submit">Login securely</button>
+  </form>
+  <p>New here? <a href="{{ url_for('register') }}">Create an account</a></p>
+</div>
+{% endblock %}

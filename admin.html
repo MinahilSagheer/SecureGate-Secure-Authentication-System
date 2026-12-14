@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | SecureAuth{% endblock %}
+{% block content %}
+<p class="eyebrow">ADMINISTRATOR AREA</p>
+<h1>Admin Dashboard</h1>
+<p>Signed in as <strong>{{ current_user.username }}</strong>. This page is restricted to admins.</p>
+<h2>Registered users ({{ users|length }})</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Created</th></tr></thead>
+<tbody>{% for user in users %}<tr><td>{{ user.id }}</td><td>{{ user.username }}</td><td>{{ user.email }}</td><td>{{ user.role }}</td><td>{{ user.created_at.strftime('%Y-%m-%d') }}</td></tr>{% endfor %}</tbody>
+</table></div>
+<h2>Recent login activity</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Username entered</th><th>Result</th><th>Time (UTC)</th></tr></thead>
+<tbody>{% for event in events %}<tr><td>{{ event.username_entered }}</td><td>{{ 'Success' if event.success else 'Failed' }}</td><td>{{ event.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td></tr>{% else %}<tr><td colspan="3">No login activity yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}

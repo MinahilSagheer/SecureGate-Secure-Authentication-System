@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Access denied | SecureAuth{% endblock %}
+{% block content %}
+<div class="panel"><h1>403 — Access denied</h1><p>Your account does not have permission to view this page.</p><a href="{{ url_for('dashboard') }}">Return to dashboard</a></div>
+{% endblock %}

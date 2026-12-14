@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Register | SecureAuth{% endblock %}
+{% block content %}
+<div class="panel">
+  <h1>Create account</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Username</label><input name="username" minlength="3" maxlength="30" required autocomplete="username">
+    <label>Email</label><input type="email" name="email" maxlength="120" required autocomplete="email">
+    <label>Password</label><input type="password" name="password" minlength="10" maxlength="72" required autocomplete="new-password">
+    <small>Use at least 10 characters. Maximum 72 bytes/characters for this demo.</small>
+    <label>Confirm password</label><input type="password" name="confirm_password" minlength="10" maxlength="72" required autocomplete="new-password">
+    <button class="button full" type="submit">Register</button>
+  </form>
+  <p>Already registered? <a href="{{ url_for('login') }}">Login</a></p>
+</div>
+{% endblock %}
